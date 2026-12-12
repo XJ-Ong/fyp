@@ -25,6 +25,7 @@ class AnalyzeResponse(BaseModel):
     confidence_percent: str
     shap_features: List[SHAPFeature]
     explanation: str
+    explanation_fallback: bool = False
     model_version: str
     timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     processing_time_ms: int
@@ -35,4 +36,5 @@ class HealthResponse(BaseModel):
     model_loaded: bool
     shap_loaded: bool
     gemini_available: bool
+    gemini_status: Literal["ok", "degraded", "unavailable", "not_configured"]
     uptime_seconds: int

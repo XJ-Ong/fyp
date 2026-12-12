@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from .schemas import *
 from ..core.config import settings
 from ..inference import analyze_review
+from ..core import llm_service
 from ..core.llm_service import generate_explanation
 
 logger = logging.getLogger(__name__)
@@ -27,7 +28,7 @@ async def analyze_review_endpoint(request: AnalyzeRequest):
         shap_features.sort(key=lambda x: abs(x.value), reverse=True)
 
         # Generate explanation using LLM
-        explanation = generate_explanation(
+        explanation, fallback_used = generate_explanation(
             shap_result['predicted_label'],
             shap_result['confidence'],
             shap_result['top_cg_indicators'],
@@ -44,12 +45,13 @@ async def analyze_review_endpoint(request: AnalyzeRequest):
             confidence_percent=f"{shap_result['confidence'] * 100:.1f}%",
             shap_features=shap_features,
             explanation=explanation,
+            explanation_fallback=fallback_used,
             model_version=metadata.get("model_name", "1.0"),
             processing_time_ms=int(time.time() * 1000 - start_ms),
         )
-    except Exception as e:
+    except Exception:
         logger.exception("Error in /analyze")
-        raise HTTPException(500, detail=str(e))
+        raise HTTPException(500, detail="Internal server error")
 
 @router.get("/health", response_model=HealthResponse)
 async def health_check():
@@ -57,12 +59,15 @@ async def health_check():
 
     model_loaded = champion_model is not None
     shap_loaded = shap_explainer is not None
-    gemini_available = bool(settings.GEMINI_API_KEY)
+    gemini_status = llm_service.check_gemini_health()
+    gemini_available = gemini_status == "ok"
 
-    if model_loaded and shap_loaded:
-        status_val = "healthy"
-    else:
+    if not model_loaded or not shap_loaded:
         status_val = "unhealthy"
+    elif gemini_status in ("degraded", "unavailable"):
+        status_val = "degraded"
+    else:
+        status_val = "healthy"
 
     try:
         with open(settings.METADATA_PATH) as f:
@@ -79,5 +84,6 @@ async def health_check():
         model_loaded=model_loaded,
         shap_loaded=shap_loaded,
         gemini_available=gemini_available,
+        gemini_status=gemini_status,
         uptime_seconds=uptime
     )

@@ -1,0 +1,52 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: clearreview-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - APP_NAME=${APP_NAME:-ClearReview}
+      - DEBUG=${DEBUG:-false}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      - GEMINI_MAX_TOKENS=${GEMINI_MAX_TOKENS:-200}
+      - GEMINI_TIMEOUT_MS=${GEMINI_TIMEOUT_MS:-15000}
+      - GEMINI_MAX_ATTEMPTS=${GEMINI_MAX_ATTEMPTS:-3}
+    volumes:
+      - ./backend/app/models:/app/app/models:ro
+    networks:
+      - clearreview
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: clearreview-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - clearreview
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+networks:
+  clearreview:
+    driver: bridge
+    name: clearreview-network

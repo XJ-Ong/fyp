@@ -1,0 +1,8 @@
+{
+  "model_name": "LogisticRegression",
+  "test_f1": 0.9084456363565858,
+  "test_accuracy": 0.9084460574067964,
+  "roc_auc": 0.9699760312442853,
+  "brier_score": 0.06923078536346883,
+  "training_date": "2026-12-07T11:43:58.882636"
+}

@@ -1,0 +1,40 @@
+import React from 'react';
+import { useTranslation } from 'react-i18next';
+import { Globe } from 'lucide-react';
+import { setLanguage } from '../services/storage';
+
+const LanguageSelector = () => {
+  const { i18n, t } = useTranslation();
+
+  const languages = [
+    { code: 'en', name: t('language.en') },
+    { code: 'ms', name: t('language.ms') },
+    { code: 'zh', name: t('language.zh') },
+    { code: 'ta', name: t('language.ta') },
+  ];
+
+  const handleChange = (e) => {
+    const newLang = e.target.value;
+    i18n.changeLanguage(newLang);
+    setLanguage(newLang);
+  };
+
+  return (
+    <div className="flex items-center gap-2">
+      <Globe className="w-5 h-5 text-gray-600" />
+      <select
+        value={i18n.language}
+        onChange={handleChange}
+        className="px-3 py-2 border border-gray-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+      >
+        {languages.map((lang) => (
+          <option key={lang.code} value={lang.code}>
+            {lang.name}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+};
+
+export default LanguageSelector;

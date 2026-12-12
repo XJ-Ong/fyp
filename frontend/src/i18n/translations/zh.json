@@ -1,0 +1,72 @@
+{
+  "app": {
+    "title": "ClearReview",
+    "subtitle": "AI评论检测与可解释AI"
+  },
+  "input": {
+    "placeholder": "在此粘贴您的评论文本...",
+    "analyzeButton": "分析评论",
+    "analyzing": "分析中...",
+    "minLength": "评论至少需要10个字符"
+  },
+  "language": {
+    "label": "语言",
+    "en": "英语",
+    "ms": "马来语",
+    "zh": "中文",
+    "ta": "泰米尔语"
+  },
+  "results": {
+    "prediction": "预测",
+    "confidence": "置信度",
+    "aiGenerated": "AI生成",
+    "humanWritten": "人类撰写",
+    "explanation": "解释",
+    "shap": "特征分析",
+    "aiIndicators": "AI指标",
+    "humanIndicators": "人类指标",
+    "fallbackNotice": "AI解释不可用；显示标准模板。"
+  },
+  "history": {
+    "title": "历史记录",
+    "empty": "暂无历史记录",
+    "clear": "清除全部",
+    "confirmClear": "您确定要清除所有历史记录吗？",
+    "delete": "删除",
+    "viewDetails": "查看详情",
+    "justNow": "刚刚",
+    "minutesAgo": "{count}分钟前",
+    "hoursAgo": "{count}小时前",
+    "hoursAgoPlural": "{count}小时前",
+    "daysAgo": "{count}天前",
+    "daysAgoPlural": "{count}天前"
+  },
+  "common": {
+    "characters": "字符",
+    "error": "错误",
+    "analyzing": "分析中...",
+    "readyToAnalyze": "准备分析",
+    "readyToAnalyzeDesc": "在上方输入评论以检测是AI生成还是人类撰写",
+    "tip": "提示：按Ctrl+Enter进行分析",
+    "impact": "影响：",
+    "analysisComplete": "分析完成于{time}毫秒 • 模型：{version}",
+    "featureNote": "SHAP分析的特征重要性值。值越高表示影响越强。",
+    "footer": "ClearReview v1.0.0 • AI评论检测与可解释AI",
+    "backendStatus": "后端状态",
+    "status": {
+      "ok": "正常",
+      "degraded": "降级",
+      "unavailable": "不可用",
+      "not_configured": "未配置"
+    }
+  },
+  "errors": {
+    "network": "网络错误。请检查您的连接。",
+    "server": "服务器错误。请重试。",
+    "timeout": "请求超时。请重试。",
+    "invalid": "无效输入。请检查您的文本。",
+    "unknown": "出错了。请重试。",
+    "validation": "评论文本太短或无效。",
+    "generic": "发生错误。请重试。"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "app": {
+    "title": "ClearReview",
+    "subtitle": "AI Review Detection with Explainable AI"
+  },
+  "input": {
+    "placeholder": "Paste your review text here...",
+    "analyzeButton": "Analyze Review",
+    "analyzing": "Analyzing...",
+    "minLength": "Review must be at least 10 characters"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "ms": "Malay",
+    "zh": "Chinese",
+    "ta": "Tamil"
+  },
+  "results": {
+    "prediction": "Prediction",
+    "confidence": "Confidence",
+    "aiGenerated": "AI-generated",
+    "humanWritten": "Human-written",
+    "explanation": "Explanation",
+    "shap": "Feature Analysis",
+    "aiIndicators": "AI Indicators",
+    "humanIndicators": "Human Indicators",
+    "fallbackNotice": "AI explanation unavailable; showing a standard template."
+  },
+  "history": {
+    "title": "History",
+    "empty": "No history yet",
+    "clear": "Clear All",
+    "confirmClear": "Are you sure you want to clear all history?",
+    "delete": "Delete",
+    "viewDetails": "View Details",
+    "justNow": "Just now",
+    "minutesAgo": "{count} min ago",
+    "hoursAgo": "{count} hour ago",
+    "hoursAgoPlural": "{count} hours ago",
+    "daysAgo": "{count} day ago",
+    "daysAgoPlural": "{count} days ago"
+  },
+  "common": {
+    "characters": "characters",
+    "error": "Error",
+    "analyzing": "Analyzing review...",
+    "readyToAnalyze": "Ready to analyze",
+    "readyToAnalyzeDesc": "Enter a review above to detect if it's AI-generated or human-written",
+    "tip": "Tip: Press Ctrl+Enter to analyze",
+    "impact": "Impact:",
+    "analysisComplete": "Analysis completed in {time}ms • Model: {version}",
+    "featureNote": "Feature importance values from SHAP analysis. Higher values indicate stronger influence.",
+    "footer": "ClearReview v1.0.0 • AI Review Detection with Explainable AI",
+    "backendStatus": "Backend status",
+    "status": {
+      "ok": "Online",
+      "degraded": "Degraded",
+      "unavailable": "Unavailable",
+      "not_configured": "Not configured"
+    }
+  },
+  "errors": {
+    "network": "Network error. Please check your connection.",
+    "server": "Server error. Please try again.",
+    "timeout": "Request timed out. Please try again.",
+    "invalid": "Invalid input. Please check your text.",
+    "unknown": "Something went wrong. Please try again.",
+    "validation": "Review text is too short or invalid.",
+    "generic": "An error occurred. Please try again."
+  }
+}

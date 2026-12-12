@@ -1,0 +1,72 @@
+{
+  "app": {
+    "title": "ClearReview",
+    "subtitle": "Pengesanan Ulasan AI dengan AI Boleh Dijelaskan"
+  },
+  "input": {
+    "placeholder": "Tampal teks ulasan anda di sini...",
+    "analyzeButton": "Analisis Ulasan",
+    "analyzing": "Menganalisis...",
+    "minLength": "Ulasan mestilah sekurang-kurangnya 10 aksara"
+  },
+  "language": {
+    "label": "Bahasa",
+    "en": "Inggeris",
+    "ms": "Melayu",
+    "zh": "Cina",
+    "ta": "Tamil"
+  },
+  "results": {
+    "prediction": "Ramalan",
+    "confidence": "Keyakinan",
+    "aiGenerated": "Dijana AI",
+    "humanWritten": "Ditulis Manusia",
+    "explanation": "Penjelasan",
+    "shap": "Analisis Ciri",
+    "aiIndicators": "Penunjuk AI",
+    "humanIndicators": "Penunjuk Manusia",
+    "fallbackNotice": "Penjelasan AI tidak tersedia; menunjukkan templat standard."
+  },
+  "history": {
+    "title": "Sejarah",
+    "empty": "Tiada sejarah lagi",
+    "clear": "Padam Semua",
+    "confirmClear": "Adakah anda pasti mahu memadam semua sejarah?",
+    "delete": "Padam",
+    "viewDetails": "Lihat Butiran",
+    "justNow": "Sebentar tadi",
+    "minutesAgo": "{count} min lalu",
+    "hoursAgo": "{count} jam lalu",
+    "hoursAgoPlural": "{count} jam lalu",
+    "daysAgo": "{count} hari lalu",
+    "daysAgoPlural": "{count} hari lalu"
+  },
+  "common": {
+    "characters": "aksara",
+    "error": "Ralat",
+    "analyzing": "Menganalisis ulasan...",
+    "readyToAnalyze": "Bersedia untuk menganalisis",
+    "readyToAnalyzeDesc": "Masukkan ulasan di atas untuk mengesan sama ada ia dijana AI atau ditulis manusia",
+    "tip": "Petua: Tekan Ctrl+Enter untuk menganalisis",
+    "impact": "Kesan:",
+    "analysisComplete": "Analisis selesai dalam {time}ms • Model: {version}",
+    "featureNote": "Nilai kepentingan ciri daripada analisis SHAP. Nilai lebih tinggi menunjukkan pengaruh lebih kuat.",
+    "footer": "ClearReview v1.0.0 • Pengesanan Ulasan AI dengan AI Boleh Dijelaskan",
+    "backendStatus": "Status backend",
+    "status": {
+      "ok": "Dalam talian",
+      "degraded": "Terjejas",
+      "unavailable": "Tidak tersedia",
+      "not_configured": "Tidak dikonfigurasi"
+    }
+  },
+  "errors": {
+    "network": "Ralat rangkaian. Sila semak sambungan anda.",
+    "server": "Ralat pelayan. Sila cuba lagi.",
+    "timeout": "Permintaan tamat masa. Sila cuba lagi.",
+    "invalid": "Input tidak sah. Sila semak teks anda.",
+    "unknown": "Sesuatu tidak kena. Sila cuba lagi.",
+    "validation": "Teks ulasan terlalu pendek atau tidak sah.",
+    "generic": "Ralat berlaku. Sila cuba lagi."
+  }
+}

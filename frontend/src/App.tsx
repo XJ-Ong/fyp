@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { History, AlertCircle } from 'lucide-react';
 import Header from './components/Header';
@@ -8,52 +8,62 @@ import HistoryDrawer from './components/HistoryDrawer';
 import LoadingSpinner from './components/LoadingSpinner';
 import { analyzeReview, checkHealth } from './services/api';
 import { addToHistory } from './services/storage';
+import type { AnalyzedResult, BackendStatus, HistoryItem } from './types';
 import './i18n/config';
 import './index.css';
 
 function App() {
   const { i18n, t } = useTranslation();
   const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [result, setResult] = useState(null);
-  const [error, setError] = useState(null);
+  const [result, setResult] = useState<AnalyzedResult | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
   const [historyKey, setHistoryKey] = useState(0);
   const [inputText, setInputText] = useState('');
-  const [backendStatus, setBackendStatus] = useState('not_configured');
+  const [backendStatus, setBackendStatus] = useState<BackendStatus>('not_configured');
 
   useEffect(() => {
     let active = true;
     checkHealth()
       .then((health) => {
         if (!active) return;
-        const status = { healthy: 'ok', degraded: 'degraded' }[health?.status] ?? 'unavailable';
-        setBackendStatus(status);
+        const statusMap: Record<string, BackendStatus> = {
+          healthy: 'ok',
+          degraded: 'degraded',
+        };
+        setBackendStatus(statusMap[health?.status ?? ''] ?? 'unavailable');
       })
       .catch(() => {
         if (active) setBackendStatus('unavailable');
       });
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, []);
 
-  const handleAnalyze = async (text) => {
+  const handleAnalyze = async (text: string) => {
     setIsAnalyzing(true);
     setError(null);
     setInputText(text);
 
     try {
-      const response = await analyzeReview(text, i18n.language);
-      const fullResult = { ...response, text, language: i18n.language };
+      const response = await analyzeReview(text, i18n.language as AnalyzedResult['language']);
+      const fullResult: AnalyzedResult = {
+        ...response,
+        text,
+        language: i18n.language as AnalyzedResult['language'],
+      };
       setResult(fullResult);
       addToHistory(fullResult);
     } catch (err) {
-      setError(err.message);
+      setError(err instanceof Error ? err.message : String(err));
       setResult(null);
     } finally {
       setIsAnalyzing(false);
     }
   };
 
-  const handleSelectHistoryItem = (item) => {
+  const handleSelectHistoryItem = (item: HistoryItem) => {
     setInputText(item.text);
     setResult({
       ...item.result,
@@ -113,9 +123,7 @@ function App() {
         )}
 
         {/* Results Display */}
-        {!isAnalyzing && result && (
-          <ResultsDisplay result={result} />
-        )}
+        {!isAnalyzing && result && <ResultsDisplay result={result} />}
 
         {/* Empty State */}
         {!isAnalyzing && !result && !error && (
@@ -138,9 +146,7 @@ function App() {
             <h3 className="text-xl font-semibold text-gray-900 mb-2">
               {t('common.readyToAnalyze')}
             </h3>
-            <p className="text-gray-600">
-              {t('common.readyToAnalyzeDesc')}
-            </p>
+            <p className="text-gray-600">{t('common.readyToAnalyzeDesc')}</p>
           </div>
         )}
       </main>
@@ -157,8 +163,7 @@ function App() {
       <footer className="mt-16 py-6 text-center text-sm text-gray-500 border-t border-gray-200">
         <p>{t('common.footer')}</p>
         <p className="mt-1">
-          {t('common.backendStatus')}:{' '}
-          <span>{t(`common.status.${backendStatus}`)}</span>
+          {t('common.backendStatus')}: <span>{t(`common.status.${backendStatus}`)}</span>
         </p>
       </footer>
     </div>

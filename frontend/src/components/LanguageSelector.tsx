@@ -1,21 +1,22 @@
-import React from 'react';
+import type { ChangeEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Globe } from 'lucide-react';
 import { setLanguage } from '../services/storage';
+import type { Language } from '../types';
 
 const LanguageSelector = () => {
   const { i18n, t } = useTranslation();
 
-  const languages = [
+  const languages: { code: Language; name: string }[] = [
     { code: 'en', name: t('language.en') },
     { code: 'ms', name: t('language.ms') },
     { code: 'zh', name: t('language.zh') },
     { code: 'ta', name: t('language.ta') },
   ];
 
-  const handleChange = (e) => {
-    const newLang = e.target.value;
-    i18n.changeLanguage(newLang);
+  const handleChange = (e: ChangeEvent<HTMLSelectElement>) => {
+    const newLang = e.target.value as Language;
+    void i18n.changeLanguage(newLang);
     setLanguage(newLang);
   };
 

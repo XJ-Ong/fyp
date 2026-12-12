@@ -33,7 +33,7 @@ This project contributes to **UN Sustainable Development Goal 12**: Responsible 
 
 **Tech Stack**:
 - **Backend**: Python 3.12, FastAPI, scikit-learn, SHAP, Gemini API
-- **Frontend**: React 19, Vite, Tailwind CSS, Recharts, i18next
+- **Frontend**: React 19, TypeScript, Vite, Tailwind CSS, Recharts, i18next
 - **Deployment**: Docker, Docker Compose, Nginx
 - **Package Management**: uv (backend), npm (frontend)
 
@@ -86,6 +86,9 @@ cd frontend
 
 # Install dependencies
 npm install
+
+# Type-check the codebase
+npm run typecheck
 
 # Start development server
 npm run dev
@@ -225,15 +228,17 @@ fyp/
 │   ├── tests/                 # Backend tests
 │   ├── Dockerfile            # Backend container
 │   └── pyproject.toml        # Python dependencies
-├── frontend/                  # React frontend
+├── frontend/                  # React + TypeScript frontend
 │   ├── src/
-│   │   ├── components/       # React components
-│   │   ├── i18n/            # Translations
-│   │   ├── services/        # API and storage services
-│   │   └── App.jsx          # Main application
+│   │   ├── components/       # React components (.tsx)
+│   │   ├── i18n/            # Translations (.ts loader + JSON)
+│   │   ├── services/        # API and storage services (.ts)
+│   │   ├── App.tsx          # Main application
+│   │   └── types.ts         # Shared frontend types
 │   ├── Dockerfile           # Frontend container
 │   ├── nginx.conf           # Nginx configuration
-│   └── package.json         # Node dependencies
+│   ├── package.json         # Node dependencies
+│   └── tsconfig.json        # TypeScript configuration
 ├── docker-compose.yml       # Docker orchestration
 ├── test_integration.sh      # Integration tests
 ├── test_docker.sh          # Docker tests

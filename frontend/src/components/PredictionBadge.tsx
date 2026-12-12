@@ -1,8 +1,12 @@
-import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { CheckCircle, AlertCircle } from 'lucide-react';
 
-const PredictionBadge = ({ prediction, confidence }) => {
+interface PredictionBadgeProps {
+  prediction: string;
+  confidence: number;
+}
+
+const PredictionBadge = ({ prediction, confidence }: PredictionBadgeProps) => {
   const { t } = useTranslation();
   const isAI = prediction === 'AI-generated';
 

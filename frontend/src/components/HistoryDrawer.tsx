@@ -1,11 +1,18 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { X, Trash2, Clock, History as HistoryIcon } from 'lucide-react';
 import { getHistory, clearHistory, deleteHistoryItem } from '../services/storage';
+import type { HistoryItem } from '../types';
 
-const HistoryDrawer = ({ isOpen, onClose, onSelectItem }) => {
+interface HistoryDrawerProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onSelectItem: (item: HistoryItem) => void;
+}
+
+const HistoryDrawer = ({ isOpen, onClose, onSelectItem }: HistoryDrawerProps) => {
   const { t } = useTranslation();
-  const [history, setHistory] = useState(() => getHistory());
+  const [history, setHistory] = useState<HistoryItem[]>(() => getHistory());
 
   const handleClear = () => {
     if (window.confirm(t('history.confirmClear'))) {
@@ -14,20 +21,19 @@ const HistoryDrawer = ({ isOpen, onClose, onSelectItem }) => {
     }
   };
 
-  const handleDelete = (id) => {
+  const handleDelete = (id: string) => {
     deleteHistoryItem(id);
     setHistory(getHistory());
   };
 
-  const handleSelect = (item) => {
+  const handleSelect = (item: HistoryItem) => {
     onSelectItem(item);
     onClose();
   };
 
-  const formatDate = (timestamp) => {
+  const formatDate = (timestamp: string) => {
     const date = new Date(timestamp);
-    const now = new Date();
-    const diffMs = now - date;
+    const diffMs = new Date().getTime() - date.getTime();
     const diffMins = Math.floor(diffMs / 60000);
     const diffHours = Math.floor(diffMs / 3600000);
     const diffDays = Math.floor(diffMs / 86400000);
@@ -66,10 +72,7 @@ const HistoryDrawer = ({ isOpen, onClose, onSelectItem }) => {
             <h2 className="text-lg font-semibold text-gray-900">{t('history.title')}</h2>
             <span className="text-sm text-gray-500">({history.length})</span>
           </div>
-          <button
-            onClick={onClose}
-            className="p-2 hover:bg-gray-200 rounded-lg transition-colors"
-          >
+          <button onClick={onClose} className="p-2 hover:bg-gray-200 rounded-lg transition-colors">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -97,7 +100,9 @@ const HistoryDrawer = ({ isOpen, onClose, onSelectItem }) => {
                           : 'bg-or-light text-or-dark'
                       }`}
                     >
-                      {item.prediction === 'AI-generated' ? t('results.aiGenerated') : t('results.humanWritten')}
+                      {item.prediction === 'AI-generated'
+                        ? t('results.aiGenerated')
+                        : t('results.humanWritten')}
                     </span>
                     <button
                       onClick={(e) => {
@@ -110,9 +115,7 @@ const HistoryDrawer = ({ isOpen, onClose, onSelectItem }) => {
                     </button>
                   </div>
 
-                  <p className="text-sm text-gray-700 line-clamp-2 mb-2">
-                    {item.textPreview}
-                  </p>
+                  <p className="text-sm text-gray-700 line-clamp-2 mb-2">{item.textPreview}</p>
 
                   <div className="flex items-center justify-between text-xs text-gray-500">
                     <div className="flex items-center gap-1">

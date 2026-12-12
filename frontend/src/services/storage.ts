@@ -1,3 +1,5 @@
+import type { AnalyzedResult, HistoryItem, StoredResult } from '../types';
+
 const STORAGE_KEYS = {
   HISTORY: 'clearreview_history',
   LANGUAGE: 'clearreview_language',
@@ -5,34 +7,48 @@ const STORAGE_KEYS = {
 
 const MAX_HISTORY = 50;
 
-export const getHistory = () => {
+const isHistoryItem = (value: unknown): value is HistoryItem => {
+  if (typeof value !== 'object' || value === null) return false;
+  const item = value as Record<string, unknown>;
+  return (
+    typeof item.id === 'string' &&
+    typeof item.text === 'string' &&
+    typeof item.result === 'object' &&
+    item.result !== null
+  );
+};
+
+export const getHistory = (): HistoryItem[] => {
   try {
     const stored = localStorage.getItem(STORAGE_KEYS.HISTORY);
-    const parsed = stored ? JSON.parse(stored) : [];
+    const parsed: unknown = stored ? JSON.parse(stored) : [];
     if (!Array.isArray(parsed)) return [];
-    return parsed
-      .filter((item) => item && item.id && item.text && item.result && typeof item.result === 'object')
-      .map((item) => ({
+
+    return parsed.filter(isHistoryItem).map((item) => {
+      const result = item.result as Partial<StoredResult>;
+      return {
         ...item,
         result: {
-          ...item.result,
-          processing_time_ms: item.result.processing_time_ms ?? 0,
-          model_version: item.result.model_version ?? 'Unknown',
+          shap_features: result.shap_features ?? [],
+          explanation: result.explanation ?? '',
           confidence_percent:
-            item.result.confidence_percent ??
+            result.confidence_percent ??
             (typeof item.confidence === 'number' ? `${(item.confidence * 100).toFixed(1)}%` : ''),
+          processing_time_ms: result.processing_time_ms ?? 0,
+          model_version: result.model_version ?? 'Unknown',
         },
-      }));
+      };
+    });
   } catch (error) {
     console.error('Error reading history:', error);
     return [];
   }
 };
 
-export const addToHistory = (prediction) => {
+export const addToHistory = (prediction: AnalyzedResult): HistoryItem | null => {
   try {
     const history = getHistory();
-    const item = {
+    const item: HistoryItem = {
       id: Date.now().toString(),
       timestamp: new Date().toISOString(),
       text: prediction.text,
@@ -58,7 +74,7 @@ export const addToHistory = (prediction) => {
   }
 };
 
-export const clearHistory = () => {
+export const clearHistory = (): boolean => {
   try {
     localStorage.removeItem(STORAGE_KEYS.HISTORY);
     return true;
@@ -68,10 +84,10 @@ export const clearHistory = () => {
   }
 };
 
-export const deleteHistoryItem = (id) => {
+export const deleteHistoryItem = (id: string): boolean => {
   try {
     const history = getHistory();
-    const filtered = history.filter(item => item.id !== id);
+    const filtered = history.filter((item) => item.id !== id);
     localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(filtered));
     return true;
   } catch (error) {
@@ -80,7 +96,7 @@ export const deleteHistoryItem = (id) => {
   }
 };
 
-export const getLanguage = () => {
+export const getLanguage = (): string => {
   try {
     return localStorage.getItem(STORAGE_KEYS.LANGUAGE) || 'en';
   } catch {
@@ -88,7 +104,7 @@ export const getLanguage = () => {
   }
 };
 
-export const setLanguage = (lang) => {
+export const setLanguage = (lang: string): boolean => {
   try {
     localStorage.setItem(STORAGE_KEYS.LANGUAGE, lang);
     return true;

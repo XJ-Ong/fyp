@@ -1,9 +1,9 @@
-import { beforeEach, describe, expect, it } from 'vitest'
-import { addToHistory, getHistory } from './storage'
+import { beforeEach, describe, expect, it } from 'vitest';
+import { addToHistory, getHistory } from './storage';
 
 beforeEach(() => {
-  localStorage.clear()
-})
+  localStorage.clear();
+});
 
 describe('getHistory', () => {
   it('filters malformed entries and backfills missing result metadata', () => {
@@ -25,20 +25,20 @@ describe('getHistory', () => {
           },
         },
       ]),
-    )
+    );
 
-    const history = getHistory()
+    const history = getHistory();
 
-    expect(history).toHaveLength(1)
-    expect(history[0].result.processing_time_ms).toBe(0)
-    expect(history[0].result.model_version).toBe('Unknown')
-  })
+    expect(history).toHaveLength(1);
+    expect(history[0].result.processing_time_ms).toBe(0);
+    expect(history[0].result.model_version).toBe('Unknown');
+  });
 
   it('returns an empty list for corrupt JSON', () => {
-    localStorage.setItem('clearreview_history', '{not json')
-    expect(getHistory()).toEqual([])
-  })
-})
+    localStorage.setItem('clearreview_history', '{not json');
+    expect(getHistory()).toEqual([]);
+  });
+});
 
 describe('addToHistory', () => {
   it('saves processing time and model version with the result', () => {
@@ -52,11 +52,11 @@ describe('addToHistory', () => {
       language: 'en',
       processing_time_ms: 123,
       model_version: 'v1',
-    })
+    });
 
     expect(getHistory()[0].result).toMatchObject({
       processing_time_ms: 123,
       model_version: 'v1',
-    })
-  })
-})
+    });
+  });
+});

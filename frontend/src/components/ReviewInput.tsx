@@ -1,8 +1,15 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import type { KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Send } from 'lucide-react';
 
-const ReviewInput = ({ onAnalyze, isLoading, initialText = '' }) => {
+interface ReviewInputProps {
+  onAnalyze: (text: string) => void;
+  isLoading: boolean;
+  initialText?: string;
+}
+
+const ReviewInput = ({ onAnalyze, isLoading, initialText = '' }: ReviewInputProps) => {
   const { t } = useTranslation();
   const [text, setText] = useState(initialText);
 
@@ -12,7 +19,7 @@ const ReviewInput = ({ onAnalyze, isLoading, initialText = '' }) => {
     }
   };
 
-  const handleKeyPress = (e) => {
+  const handleKeyPress = (e: KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Enter' && e.ctrlKey) {
       handleSubmit();
     }
@@ -55,9 +62,7 @@ const ReviewInput = ({ onAnalyze, isLoading, initialText = '' }) => {
           )}
         </button>
       </div>
-      <p className="text-xs text-gray-400 mt-2">
-        {t('common.tip')}
-      </p>
+      <p className="text-xs text-gray-400 mt-2">{t('common.tip')}</p>
     </div>
   );
 };

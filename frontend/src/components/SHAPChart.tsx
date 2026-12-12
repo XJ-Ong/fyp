@@ -1,8 +1,22 @@
-import React from 'react';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
+import type { SHAPFeature } from '../types';
 
-const CustomTooltip = ({ active, payload, t }) => {
+interface ChartDatum {
+  feature: string;
+  fullFeature: string;
+  value: number;
+  type: SHAPFeature['type'];
+}
+
+interface CustomTooltipProps {
+  active?: boolean;
+  payload?: { payload: ChartDatum }[];
+  t: TFunction;
+}
+
+const CustomTooltip = ({ active, payload, t }: CustomTooltipProps) => {
   if (!active || !payload || !payload.length) return null;
   const item = payload[0].payload;
   return (
@@ -18,11 +32,14 @@ const CustomTooltip = ({ active, payload, t }) => {
   );
 };
 
-const SHAPChart = ({ features }) => {
+interface SHAPChartProps {
+  features: SHAPFeature[];
+}
+
+const SHAPChart = ({ features }: SHAPChartProps) => {
   const { t } = useTranslation();
 
-  // Prepare data for chart
-  const data = features.slice(0, 10).map((f) => ({
+  const data: ChartDatum[] = features.slice(0, 10).map((f) => ({
     feature: f.feature.length > 15 ? f.feature.substring(0, 15) + '...' : f.feature,
     fullFeature: f.feature,
     value: f.value,
@@ -57,9 +74,7 @@ const SHAPChart = ({ features }) => {
         </BarChart>
       </ResponsiveContainer>
 
-      <p className="text-xs text-gray-500 mt-2">
-        {t('common.featureNote')}
-      </p>
+      <p className="text-xs text-gray-500 mt-2">{t('common.featureNote')}</p>
     </div>
   );
 };

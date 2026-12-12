@@ -17,9 +17,14 @@ class Settings(BaseSettings):
     SHAP_EXPLAINER_PATH: Path = MODEL_DIR / "shap_explainer.joblib"
     METADATA_PATH: Path = MODEL_DIR / "champion_metadata.json"
 
-    GEMINI_MODEL: str = "gemini-1.5-flash"
+    # Google Gen AI SDK model names (do NOT include "models/" prefix)
+    # gemini-3.5-flash-lite is a stable, low-cost 3.x Flash model (GA July 2026).
+    GEMINI_MODEL: str = "gemini-3.5-flash-lite"
     GEMINI_MAX_TOKENS: int = 200
-    GEMINI_TEMPERATURE: float = 0.3
+    # Reuse the SDK's HTTP retry/timeout handling (values in ms / attempts).
+    GEMINI_TIMEOUT_MS: int = 15000
+    GEMINI_MAX_ATTEMPTS: int = 3
+    GEMINI_HEALTH_TTL_SECONDS: int = 60
 
     MAX_TEXT_LENGTH: int = 5000
     MIN_TEXT_LENGTH: int = 10

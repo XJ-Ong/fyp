@@ -8,18 +8,16 @@ interface LoadingSpinnerProps {
 }
 
 const sizeClasses: Record<SpinnerSize, string> = {
-  sm: 'w-4 h-4',
-  md: 'w-8 h-8',
-  lg: 'w-12 h-12',
+  sm: 'h-4 w-4',
+  md: 'h-8 w-8',
+  lg: 'h-12 w-12',
 };
 
-const LoadingSpinner = ({ size = 'md', text = '' }: LoadingSpinnerProps) => {
-  return (
-    <div className="flex flex-col items-center justify-center gap-2">
-      <Loader2 className={`${sizeClasses[size]} animate-spin text-primary-500`} />
-      {text && <p className="text-sm text-gray-600">{text}</p>}
-    </div>
-  );
-};
+const LoadingSpinner = ({ size = 'md', text = '' }: LoadingSpinnerProps) => (
+  <div className="flex flex-col items-center justify-center gap-2">
+    <Loader2 className={`${sizeClasses[size]} animate-spin text-primary-500`} />
+    {text && <p className="text-sm text-content-muted">{text}</p>}
+  </div>
+);
 
 export default LoadingSpinner;

@@ -1,4 +1,6 @@
 export type Language = 'en' | 'ms' | 'zh' | 'ta';
+export type ThemePreference = 'light' | 'dark' | 'system';
+export type LlmLanguagePreference = 'auto' | Language;
 
 export type BackendStatus = 'ok' | 'degraded' | 'unavailable' | 'not_configured';
 
@@ -26,7 +28,12 @@ export type AnalyzedResult = AnalysisResult & {
 
 export type StoredResult = Pick<
   AnalysisResult,
-  'shap_features' | 'explanation' | 'confidence_percent' | 'processing_time_ms' | 'model_version'
+  | 'shap_features'
+  | 'explanation'
+  | 'explanation_fallback'
+  | 'confidence_percent'
+  | 'processing_time_ms'
+  | 'model_version'
 >;
 
 export interface HealthResponse {

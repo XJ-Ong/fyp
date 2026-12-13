@@ -3,6 +3,11 @@
     "title": "ClearReview",
     "subtitle": "AI评论检测与可解释AI"
   },
+  "nav": {
+    "analyze": "分析",
+    "history": "历史记录",
+    "settings": "设置"
+  },
   "input": {
     "placeholder": "在此粘贴您的评论文本...",
     "analyzeButton": "分析评论",
@@ -27,6 +32,20 @@
     "humanIndicators": "人类指标",
     "fallbackNotice": "AI解释不可用；显示标准模板。"
   },
+  "settings": {
+    "title": "设置",
+    "appearance": "外观",
+    "themeLight": "浅色",
+    "themeDark": "深色",
+    "themeSystem": "跟随系统",
+    "uiLanguage": "界面语言",
+    "uiLanguageHelp": "控制此界面的语言。",
+    "llmLanguage": "LLM生成语言",
+    "llmLanguageHelp": "选择自动以跟随界面语言，或手动指定。",
+    "llmLanguageAuto": "自动（跟随界面）",
+    "savedAnalyses": "已保存的分析",
+    "clearHistory": "清除全部"
+  },
   "history": {
     "title": "历史记录",
     "empty": "暂无历史记录",
@@ -35,11 +54,21 @@
     "delete": "删除",
     "viewDetails": "查看详情",
     "justNow": "刚刚",
-    "minutesAgo": "{count}分钟前",
-    "hoursAgo": "{count}小时前",
-    "hoursAgoPlural": "{count}小时前",
-    "daysAgo": "{count}天前",
-    "daysAgoPlural": "{count}天前"
+    "minutesAgo": "{{count}}分钟前",
+    "hoursAgo": "{{count}}小时前",
+    "hoursAgoPlural": "{{count}}小时前",
+    "daysAgo": "{{count}}天前",
+    "daysAgoPlural": "{{count}}天前",
+    "pageTitle": "分析历史",
+    "pageDescription": "打开已保存的报告以查看完整结果。",
+    "openResult": "打开结果"
+  },
+  "result": {
+    "title": "结果详情",
+    "notFound": "未找到结果",
+    "backToHistory": "返回历史记录",
+    "savedAt": "保存时间",
+    "language": "语言"
   },
   "common": {
     "characters": "字符",
@@ -49,10 +78,11 @@
     "readyToAnalyzeDesc": "在上方输入评论以检测是AI生成还是人类撰写",
     "tip": "提示：按Ctrl+Enter进行分析",
     "impact": "影响：",
-    "analysisComplete": "分析完成于{time}毫秒 • 模型：{version}",
+    "analysisComplete": "分析完成于{{time}}毫秒 • 模型：{{version}}",
     "featureNote": "SHAP分析的特征重要性值。值越高表示影响越强。",
     "footer": "ClearReview v1.0.0 • AI评论检测与可解释AI",
     "backendStatus": "后端状态",
+    "themeToggle": "切换主题",
     "status": {
       "ok": "正常",
       "degraded": "降级",

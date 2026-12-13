@@ -3,6 +3,11 @@
     "title": "ClearReview",
     "subtitle": "விளக்கக்கூடிய AI உடன் AI மதிப்புரை கண்டறிதல்"
   },
+  "nav": {
+    "analyze": "பகுப்பாய்வு",
+    "history": "வரலாறு",
+    "settings": "அமைப்புகள்"
+  },
   "input": {
     "placeholder": "உங்கள் மதிப்புரை உரையை இங்கே ஒட்டவும்...",
     "analyzeButton": "மதிப்புரையை பகுப்பாய்வு செய்யவும்",
@@ -27,6 +32,20 @@
     "humanIndicators": "மனித குறிகாட்டிகள்",
     "fallbackNotice": "AI விளக்கம் கிடைக்கவில்லை; நிலையான வார்ப்புரு காட்டப்படுகிறது."
   },
+  "settings": {
+    "title": "அமைப்புகள்",
+    "appearance": "தோற்றம்",
+    "themeLight": "ஒளி",
+    "themeDark": "இருள்",
+    "themeSystem": "கணினி",
+    "uiLanguage": "இடைமுக மொழி",
+    "uiLanguageHelp": "இந்த இடைமுகத்தின் மொழியைக் கட்டுப்படுத்துகிறது.",
+    "llmLanguage": "LLM உருவாக்க மொழி",
+    "llmLanguageHelp": "இடைமுக மொழியைப் பின்பற்ற Auto ஐத் தேர்ந்தெடுக்கவும் அல்லது கைமுறையாக அமைக்கவும்.",
+    "llmLanguageAuto": "Auto (இடைமுகத்தைப் பின்பற்ற)",
+    "savedAnalyses": "சேமிக்கப்பட்ட பகுப்பாய்வுகள்",
+    "clearHistory": "அனைத்தையும் அழி"
+  },
   "history": {
     "title": "வரலாறு",
     "empty": "இன்னும் வரலாறு இல்லை",
@@ -35,11 +54,21 @@
     "delete": "அழி",
     "viewDetails": "விவரங்களைக் காண்க",
     "justNow": "இப்போது",
-    "minutesAgo": "{count} நிமிடங்களுக்கு முன்",
-    "hoursAgo": "{count} மணி நேரத்திற்கு முன்",
-    "hoursAgoPlural": "{count} மணி நேரங்களுக்கு முன்",
-    "daysAgo": "{count} நாளுக்கு முன்",
-    "daysAgoPlural": "{count} நாட்களுக்கு முன்"
+    "minutesAgo": "{{count}} நிமிடங்களுக்கு முன்",
+    "hoursAgo": "{{count}} மணி நேரத்திற்கு முன்",
+    "hoursAgoPlural": "{{count}} மணி நேரங்களுக்கு முன்",
+    "daysAgo": "{{count}} நாளுக்கு முன்",
+    "daysAgoPlural": "{{count}} நாட்களுக்கு முன்",
+    "pageTitle": "பகுப்பாய்வு வரலாறு",
+    "pageDescription": "முழு முடிவைப் பார்க்க சேமித்த அறிக்கையைத் திறக்கவும்.",
+    "openResult": "முடிவைத் திற"
+  },
+  "result": {
+    "title": "முடிவு விவரம்",
+    "notFound": "முடிவு கிடைக்கவில்லை",
+    "backToHistory": "வரலாற்றுக்குத் திரும்பு",
+    "savedAt": "சேமித்த நேரம்",
+    "language": "மொழி"
   },
   "common": {
     "characters": "எழுத்துக்கள்",
@@ -49,10 +78,11 @@
     "readyToAnalyzeDesc": "AI உருவாக்கியதா அல்லது மனிதர் எழுதியதா என்பதைக் கண்டறிய மேலே மதிப்புரையை உள்ளிடவும்",
     "tip": "குறிப்பு: பகுப்பாய்வு செய்ய Ctrl+Enter ஐ அழுத்தவும்",
     "impact": "தாக்கம்:",
-    "analysisComplete": "{time}மி.வி.யில் பகுப்பாய்வு முடிந்தது • மாதிரி: {version}",
+    "analysisComplete": "{{time}}மி.வி.யில் பகுப்பாய்வு முடிந்தது • மாதிரி: {{version}}",
     "featureNote": "SHAP பகுப்பாய்விலிருந்து அம்ச முக்கியத்துவ மதிப்புகள். அதிக மதிப்புகள் வலுவான செல்வாக்கைக் குறிக்கின்றன.",
     "footer": "ClearReview v1.0.0 • விளக்கக்கூடிய AI உடன் AI மதிப்புரை கண்டறிதல்",
     "backendStatus": "பின்னணி நிலை",
+    "themeToggle": "தோற்றத்தை மாற்று",
     "status": {
       "ok": "இயல்பானது",
       "degraded": "குறைந்த நிலை",

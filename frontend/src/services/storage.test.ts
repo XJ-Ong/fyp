@@ -38,6 +38,28 @@ describe('getHistory', () => {
     localStorage.setItem('clearreview_history', '{not json');
     expect(getHistory()).toEqual([]);
   });
+
+  it('backfills a missing explanation fallback flag to false', () => {
+    localStorage.setItem(
+      'clearreview_history',
+      JSON.stringify([
+        {
+          id: 'legacy',
+          text: 'hello world',
+          textPreview: 'hello',
+          prediction: 'AI-generated',
+          confidence: 0.9,
+          language: 'en',
+          result: {
+            explanation: 'x',
+            shap_features: [],
+          },
+        },
+      ]),
+    );
+
+    expect(getHistory()[0].result.explanation_fallback).toBe(false);
+  });
 });
 
 describe('addToHistory', () => {
@@ -58,5 +80,22 @@ describe('addToHistory', () => {
       processing_time_ms: 123,
       model_version: 'v1',
     });
+  });
+
+  it('saves the explanation fallback flag with the result', () => {
+    addToHistory({
+      text: 'hello world',
+      prediction: 'Human-written',
+      confidence: 0.8,
+      confidence_percent: '80.0%',
+      explanation: 'x',
+      explanation_fallback: true,
+      shap_features: [],
+      language: 'en',
+      processing_time_ms: 12,
+      model_version: 'v1',
+    });
+
+    expect(getHistory()[0].result.explanation_fallback).toBe(true);
   });
 });

@@ -3,6 +3,11 @@
     "title": "ClearReview",
     "subtitle": "Pengesanan Ulasan AI dengan AI Boleh Dijelaskan"
   },
+  "nav": {
+    "analyze": "Analisis",
+    "history": "Sejarah",
+    "settings": "Tetapan"
+  },
   "input": {
     "placeholder": "Tampal teks ulasan anda di sini...",
     "analyzeButton": "Analisis Ulasan",
@@ -27,6 +32,20 @@
     "humanIndicators": "Penunjuk Manusia",
     "fallbackNotice": "Penjelasan AI tidak tersedia; menunjukkan templat standard."
   },
+  "settings": {
+    "title": "Tetapan",
+    "appearance": "Penampilan",
+    "themeLight": "Terang",
+    "themeDark": "Gelap",
+    "themeSystem": "Sistem",
+    "uiLanguage": "Bahasa Antara Muka",
+    "uiLanguageHelp": "Mengawal bahasa antara muka ini.",
+    "llmLanguage": "Bahasa Penjanaan LLM",
+    "llmLanguageHelp": "Pilih Auto untuk mengikut bahasa antara muka, atau tetapkan secara manual.",
+    "llmLanguageAuto": "Auto (ikut antara muka)",
+    "savedAnalyses": "Analisis tersimpan",
+    "clearHistory": "Padam semua"
+  },
   "history": {
     "title": "Sejarah",
     "empty": "Tiada sejarah lagi",
@@ -35,11 +54,21 @@
     "delete": "Padam",
     "viewDetails": "Lihat Butiran",
     "justNow": "Sebentar tadi",
-    "minutesAgo": "{count} min lalu",
-    "hoursAgo": "{count} jam lalu",
-    "hoursAgoPlural": "{count} jam lalu",
-    "daysAgo": "{count} hari lalu",
-    "daysAgoPlural": "{count} hari lalu"
+    "minutesAgo": "{{count}} min lalu",
+    "hoursAgo": "{{count}} jam lalu",
+    "hoursAgoPlural": "{{count}} jam lalu",
+    "daysAgo": "{{count}} hari lalu",
+    "daysAgoPlural": "{{count}} hari lalu",
+    "pageTitle": "Sejarah Analisis",
+    "pageDescription": "Buka laporan tersimpan untuk melihat hasil penuh.",
+    "openResult": "Buka hasil"
+  },
+  "result": {
+    "title": "Butiran Hasil",
+    "notFound": "Hasil tidak ditemui",
+    "backToHistory": "Kembali ke sejarah",
+    "savedAt": "Disimpan pada",
+    "language": "Bahasa"
   },
   "common": {
     "characters": "aksara",
@@ -49,10 +78,11 @@
     "readyToAnalyzeDesc": "Masukkan ulasan di atas untuk mengesan sama ada ia dijana AI atau ditulis manusia",
     "tip": "Petua: Tekan Ctrl+Enter untuk menganalisis",
     "impact": "Kesan:",
-    "analysisComplete": "Analisis selesai dalam {time}ms • Model: {version}",
+    "analysisComplete": "Analisis selesai dalam {{time}}ms • Model: {{version}}",
     "featureNote": "Nilai kepentingan ciri daripada analisis SHAP. Nilai lebih tinggi menunjukkan pengaruh lebih kuat.",
     "footer": "ClearReview v1.0.0 • Pengesanan Ulasan AI dengan AI Boleh Dijelaskan",
     "backendStatus": "Status backend",
+    "themeToggle": "Tukar tema",
     "status": {
       "ok": "Dalam talian",
       "degraded": "Terjejas",

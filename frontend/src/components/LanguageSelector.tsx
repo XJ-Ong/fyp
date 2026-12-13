@@ -22,11 +22,12 @@ const LanguageSelector = () => {
 
   return (
     <div className="flex items-center gap-2">
-      <Globe className="w-5 h-5 text-gray-600" />
+      <Globe className="w-5 h-5 text-content-muted" />
       <select
         value={i18n.language}
         onChange={handleChange}
-        className="px-3 py-2 border border-gray-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+        aria-label={t('settings.uiLanguage')}
+        className="px-3 py-2 border border-border rounded-lg bg-surface text-content focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
       >
         {languages.map((lang) => (
           <option key={lang.code} value={lang.code}>

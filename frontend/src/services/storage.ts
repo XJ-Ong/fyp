@@ -31,6 +31,7 @@ export const getHistory = (): HistoryItem[] => {
         result: {
           shap_features: result.shap_features ?? [],
           explanation: result.explanation ?? '',
+          explanation_fallback: result.explanation_fallback === true,
           confidence_percent:
             result.confidence_percent ??
             (typeof item.confidence === 'number' ? `${(item.confidence * 100).toFixed(1)}%` : ''),
@@ -59,6 +60,7 @@ export const addToHistory = (prediction: AnalyzedResult): HistoryItem | null => 
       result: {
         shap_features: prediction.shap_features,
         explanation: prediction.explanation,
+        explanation_fallback: prediction.explanation_fallback === true,
         confidence_percent: prediction.confidence_percent,
         processing_time_ms: prediction.processing_time_ms,
         model_version: prediction.model_version,

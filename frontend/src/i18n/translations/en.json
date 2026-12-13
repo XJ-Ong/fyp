@@ -3,6 +3,11 @@
     "title": "ClearReview",
     "subtitle": "AI Review Detection with Explainable AI"
   },
+  "nav": {
+    "analyze": "Analyze",
+    "history": "History",
+    "settings": "Settings"
+  },
   "input": {
     "placeholder": "Paste your review text here...",
     "analyzeButton": "Analyze Review",
@@ -27,6 +32,20 @@
     "humanIndicators": "Human Indicators",
     "fallbackNotice": "AI explanation unavailable; showing a standard template."
   },
+  "settings": {
+    "title": "Settings",
+    "appearance": "Appearance",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "uiLanguage": "UI Language",
+    "uiLanguageHelp": "Controls the language of this interface.",
+    "llmLanguage": "LLM Generation Language",
+    "llmLanguageHelp": "Choose Auto to follow the UI language, or override it.",
+    "llmLanguageAuto": "Auto (follow UI)",
+    "savedAnalyses": "Saved analyses",
+    "clearHistory": "Clear all"
+  },
   "history": {
     "title": "History",
     "empty": "No history yet",
@@ -35,11 +54,21 @@
     "delete": "Delete",
     "viewDetails": "View Details",
     "justNow": "Just now",
-    "minutesAgo": "{count} min ago",
-    "hoursAgo": "{count} hour ago",
-    "hoursAgoPlural": "{count} hours ago",
-    "daysAgo": "{count} day ago",
-    "daysAgoPlural": "{count} days ago"
+    "minutesAgo": "{{count}} min ago",
+    "hoursAgo": "{{count}} hour ago",
+    "hoursAgoPlural": "{{count}} hours ago",
+    "daysAgo": "{{count}} day ago",
+    "daysAgoPlural": "{{count}} days ago",
+    "pageTitle": "Analysis History",
+    "pageDescription": "Open a saved report to review its full result.",
+    "openResult": "Open result"
+  },
+  "result": {
+    "title": "Result Detail",
+    "notFound": "Result not found",
+    "backToHistory": "Back to history",
+    "savedAt": "Saved at",
+    "language": "Language"
   },
   "common": {
     "characters": "characters",
@@ -49,10 +78,11 @@
     "readyToAnalyzeDesc": "Enter a review above to detect if it's AI-generated or human-written",
     "tip": "Tip: Press Ctrl+Enter to analyze",
     "impact": "Impact:",
-    "analysisComplete": "Analysis completed in {time}ms • Model: {version}",
+    "analysisComplete": "Analysis completed in {{time}}ms • Model: {{version}}",
     "featureNote": "Feature importance values from SHAP analysis. Higher values indicate stronger influence.",
     "footer": "ClearReview v1.0.0 • AI Review Detection with Explainable AI",
     "backendStatus": "Backend status",
+    "themeToggle": "Toggle theme",
     "status": {
       "ok": "Online",
       "degraded": "Degraded",

@@ -20,12 +20,12 @@ const CustomTooltip = ({ active, payload, t }: CustomTooltipProps) => {
   if (!active || !payload || !payload.length) return null;
   const item = payload[0].payload;
   return (
-    <div className="bg-white p-3 rounded-lg shadow-lg border border-gray-200">
-      <p className="font-medium text-gray-900">{item.fullFeature}</p>
+    <div className="bg-surface p-3 rounded-lg shadow-lg border border-border">
+      <p className="font-medium text-content">{item.fullFeature}</p>
       <p className={`text-sm ${item.type === 'CG' ? 'text-cg-dark' : 'text-or-dark'}`}>
         {item.type === 'CG' ? t('results.aiIndicators') : t('results.humanIndicators')}
       </p>
-      <p className="text-sm text-gray-600">
+      <p className="text-sm text-content-muted">
         {t('common.impact')} {Math.abs(item.value).toFixed(3)}
       </p>
     </div>
@@ -40,24 +40,24 @@ const SHAPChart = ({ features }: SHAPChartProps) => {
   const { t } = useTranslation();
 
   const data: ChartDatum[] = features.slice(0, 10).map((f) => ({
-    feature: f.feature.length > 15 ? f.feature.substring(0, 15) + '...' : f.feature,
+    feature: f.feature.length > 15 ? `${f.feature.substring(0, 15)}...` : f.feature,
     fullFeature: f.feature,
     value: f.value,
     type: f.type,
   }));
 
   return (
-    <div className="bg-white rounded-xl shadow-lg p-6 border border-gray-200">
-      <h3 className="text-lg font-semibold text-gray-900 mb-4">{t('results.shap')}</h3>
+    <div className="bg-surface rounded-xl shadow-lg p-6 border border-border">
+      <h3 className="text-lg font-semibold text-content mb-4">{t('results.shap')}</h3>
 
       <div className="mb-4 flex items-center gap-4 text-sm">
         <div className="flex items-center gap-2">
-          <div className="w-4 h-4 rounded bg-cg"></div>
-          <span className="text-gray-600">{t('results.aiIndicators')}</span>
+          <div className="h-4 w-4 rounded bg-cg" />
+          <span className="text-content-muted">{t('results.aiIndicators')}</span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="w-4 h-4 rounded bg-or"></div>
-          <span className="text-gray-600">{t('results.humanIndicators')}</span>
+          <div className="h-4 w-4 rounded bg-or" />
+          <span className="text-content-muted">{t('results.humanIndicators')}</span>
         </div>
       </div>
 
@@ -74,7 +74,7 @@ const SHAPChart = ({ features }: SHAPChartProps) => {
         </BarChart>
       </ResponsiveContainer>
 
-      <p className="text-xs text-gray-500 mt-2">{t('common.featureNote')}</p>
+      <p className="text-xs text-content-muted mt-2">{t('common.featureNote')}</p>
     </div>
   );
 };

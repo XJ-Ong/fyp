@@ -61,6 +61,13 @@ docker compose up -d
 
 ### Option 2: Local Development
 
+Configure the environment file at the **project root**:
+
+```bash
+cp .env.example .env
+# Edit the root .env and add your GEMINI_API_KEY
+```
+
 **Backend**:
 ```bash
 cd backend
@@ -68,16 +75,11 @@ cd backend
 # Install uv (if not installed)
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
-# Install dependencies
-uv sync
+# Install backend dependencies (backend deps live in a uv group)
+uv sync --group backend
 
-# Configure environment
-cp ../.env.example ../.env
-# Edit .env and add GEMINI_API_KEY
-
-# Start backend
+# Start backend (the root .env is loaded automatically)
 uv run uvicorn app.main:app --reload
-# Running on http://localhost:8000
 ```
 
 **Frontend**:
@@ -92,7 +94,6 @@ npm run typecheck
 
 # Start development server
 npm run dev
-# Running on http://localhost:3000
 ```
 
 ## 📋 Prerequisites

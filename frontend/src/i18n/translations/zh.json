@@ -14,6 +14,10 @@
     "analyzing": "分析中...",
     "minLength": "评论至少需要10个字符"
   },
+  "samples": {
+    "title": "试用示例评论",
+    "example": "示例 {{count}}"
+  },
   "language": {
     "label": "语言",
     "en": "英语",

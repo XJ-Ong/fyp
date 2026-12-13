@@ -2,7 +2,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 import logging
-from .api.routes import router as api_router
+from .api.routes import router as api_router, health_check
+from .api.schemas import HealthResponse
 from .core.config import settings
 from .inference import load_models
 
@@ -29,6 +30,11 @@ app.add_middleware(
 )
 
 app.include_router(api_router, prefix="/api", tags=["api"])
+
+@app.get("/health", response_model=HealthResponse, include_in_schema=False)
+async def root_health_check():
+    """Alias for /api/health for legacy probes and container health checks."""
+    return await health_check()
 
 @app.get("/")
 async def root():

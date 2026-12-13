@@ -12,6 +12,11 @@ def test_health(client):
     assert r.status_code == 200
     assert r.json()["model_loaded"] == True
 
+def test_health_root_alias(client):
+    r = client.get("/health")
+    assert r.status_code == 200
+    assert r.json()["model_loaded"] == True
+
 def test_analyze_valid(client):
     r = client.post("/api/analyze", json={"text": "Great product! Highly recommend.", "language": "en"})
     assert r.status_code == 200
